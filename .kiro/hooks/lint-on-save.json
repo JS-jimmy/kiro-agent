@@ -1,0 +1,13 @@
+{
+  "name": "Lint on Save",
+  "version": "1.0.0",
+  "description": "Run PHPCS on PHP files and npm lint on JS/SCSS files when saved",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["*.php", "*.js", "*.scss"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file was just saved. If it's a PHP file, run PHPCS on it. If it's a JS or SCSS file, run the appropriate npm lint command. Report any errors and fix them if they are auto-fixable."
+  }
+}

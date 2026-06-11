@@ -1,0 +1,13 @@
+{
+  "name": "Guard Destructive Operations",
+  "version": "1.0.0",
+  "description": "Before any destructive command (deploy, remove, IAM, migration, delete), confirm the target stage and get explicit approval.",
+  "when": {
+    "type": "askAgent",
+    "promptContains": ["deploy", "serverless remove", "iam", "migrate", "drop table", "truncate", "delete from", "aws remove", "stack delete"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A potentially destructive operation was requested. Before proceeding, state: (1) exactly what command will be run, (2) which stage/environment it targets (dev or prod), (3) what data or infrastructure will be affected. Do NOT run the command until the user responds with explicit confirmation."
+  }
+}
